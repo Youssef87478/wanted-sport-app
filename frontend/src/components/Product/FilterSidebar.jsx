@@ -5,12 +5,7 @@ import { FiX, FiChevronDown } from "react-icons/fi";
 import { fetchFacets } from "../../redux/slices/productSlice";
 import { FILTER_KEYS, isLightColor, swatchStyle } from "../../utils/product";
 
-const PRICE_PRESETS = [
-  { label: "Under 2,500", max: 2500 },
-  { label: "2,500 - 4,000", min: 2500, max: 4000 },
-  { label: "4,000 - 6,000", min: 4000, max: 6000 },
-  { label: "Over 6,000", min: 6000 },
-];
+const PRICE_PRESETS=[{label:"Under 150 DH",max:150},{label:"150 - 250 DH",min:150,max:250},{label:"Over 250 DH",min:250}];
 
 const Section = ({ title, children, defaultOpen = true }) => (
   <details className="group border-b border-stone-200 py-5" open={defaultOpen}>
@@ -89,6 +84,10 @@ const FilterSidebar = ({ onClose }) => {
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 lg:overflow-visible lg:px-0">
+        <Section title="Search"><form onSubmit={e=>{e.preventDefault();update({search:new FormData(e.target).get("q")||""})}} className="flex"><input name="q" defaultValue={searchParams.get("search")||""} placeholder="Search..." className="input rounded-none"/><button className="bg-[#D4AF37] px-4 font-bold">→</button></form></Section>
+        <Section title="Shop by Price"><input type="range" min="0" max="500" defaultValue={searchParams.get("maxPrice")||500} onChange={e=>setPriceDraft({...priceDraft,max:e.target.value})} className="w-full accent-[#D4AF37]"/><div className="flex justify-between text-sm"><span>0 DH</span><span>{priceDraft.max||500} DH</span></div><button onClick={()=>applyPrice(priceDraft.min,priceDraft.max)} className="btn-primary mt-3 w-full py-2">Apply</button></Section>
+        <Section title="Best sellers"><p className="text-sm text-ink-muted">Voir New Arrivals et Sale dans le menu.</p></Section>
+        <Section title="Collection"><div className="flex flex-wrap gap-2">{["Tonyat","Godasat","Survets","Accessoires Foot"].map(t=><button key={t} onClick={()=>toggleSingle("category",t)} className="bg-[#E5E5E5] px-3 py-1 text-xs">{t}</button>)}</div></Section>
         <Section title="Gender">
           <div className="flex flex-wrap gap-2">
             {(facets?.genders || ["Men", "Women"]).map((g) => (
@@ -99,7 +98,7 @@ const FilterSidebar = ({ onClose }) => {
           </div>
         </Section>
 
-        <Section title="Category">
+        <Section title="Product Type">
           <div className="flex flex-wrap gap-2">
             {(facets?.categories || ["Tonyat", "Godasat", "Survets", "Accessoires Foot"]).map((c) => (
               <button key={c} onClick={() => toggleSingle("category", c)} className={pill(searchParams.get("category") === c)}>
@@ -122,7 +121,7 @@ const FilterSidebar = ({ onClose }) => {
           </div>
         </Section>
 
-        <Section title="Colour">
+        <Section title="Color">
           <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
             {(facets?.colors || []).map((color) => {
               const active = getList("color").includes(color);

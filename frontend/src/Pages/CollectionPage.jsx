@@ -56,7 +56,7 @@ const CollectionPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
   const { products, loading, error, total, page, pages } = useSelector((state) => state.products);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false); const [view,setView]=useState("grid");
 
   const title = titleFor(collection, searchParams);
   const seo = seoFor(collection, searchParams, title, total);
@@ -119,19 +119,20 @@ const CollectionPage = () => {
     return [{ key, value }];
   });
 
-  return (
+  return (<>
+    
     <div className="container-page py-8 md:py-12">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Shop</p>
-          <h1 className="heading-display mt-2 text-4xl md:text-5xl">{title}</h1>
+          <p className="ws-breadcrumb">HOME &nbsp;&gt;&nbsp; {(searchParams.get("category")||title).toUpperCase()}</p>
+          <h1 className="ws-shop-title">{(searchParams.get("category")|| (collection==="all"?"Tonyat":title)).toUpperCase()}</h1>
           <p className="mt-2 text-sm text-ink-muted">{loading && products.length === 0 ? "Loading..." : `${total} ${total === 1 ? "product" : "products"}`}</p>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => setIsSidebarOpen(true)} className="btn-outline px-4 py-2 lg:hidden">
             <FiSliders className="h-4 w-4" /> Filters
           </button>
-          <SortOptions />
+          <><button className="btn-outline px-3 py-2" onClick={()=>setView(view==="grid"?"list":"grid")}>{view==="grid"?"List":"Grid"}</button><SortOptions /></>
         </div>
       </div>
 
@@ -145,13 +146,13 @@ const CollectionPage = () => {
         </div>
       )}
 
-      <div className="flex gap-10">
+      <div className="ws-shop">
         <div
           className={`fixed inset-0 z-50 bg-ink/40 transition-opacity lg:hidden ${isSidebarOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
           onClick={() => setIsSidebarOpen(false)}
         />
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-[88%] max-w-sm transition-transform duration-300 lg:sticky lg:top-24 lg:z-auto lg:h-[calc(100vh-7rem)] lg:w-60 lg:max-w-none lg:flex-shrink-0 lg:translate-x-0 lg:overflow-y-auto lg:pr-2 lg:scrollbar-hide ${
+          className={`fixed inset-y-0 left-0 z-50 w-[88%] max-w-sm transition-transform duration-300 lg:sticky lg:top-24 lg:z-auto lg:h-[calc(100vh-7rem)] lg:w-full lg:max-w-none lg:flex-shrink-0 lg:translate-x-0 lg:overflow-y-auto lg:pr-2 lg:scrollbar-hide ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
           aria-label="Filters"
@@ -160,20 +161,18 @@ const CollectionPage = () => {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <ProductGrid products={products} loading={loading} error={error} columns="grid-cols-2 md:grid-cols-3 2xl:grid-cols-4" />
+          <ProductGrid products={products} loading={loading} error={error} columns={view==="list"?"grid-cols-1":"grid-cols-2 md:grid-cols-3"} />
           {page < pages && products.length > 0 && (
             <div className="mt-12 flex flex-col items-center gap-3">
               <p className="text-xs text-ink-muted">
                 Showing {products.length} of {total}
               </p>
-              <button onClick={loadMore} disabled={loading} className="btn-outline min-w-[200px]">
-                {loading ? "Loading..." : "Load more"}
-              </button>
+              <div className="flex gap-2"><button className="ws-page" disabled={page<=1}>‹</button>{Array.from({length:pages},(_,i)=><button key={i} onClick={i+1>page?loadMore:undefined} className={`ws-page ${i+1===page?"active":""}`}>{i+1}</button>)}<button className="ws-page" onClick={loadMore} disabled={loading||page>=pages}>›</button></div><button onClick={loadMore} disabled={loading} className="ws-show-more">SHOW MORE</button>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </div></>
   );
 };
 

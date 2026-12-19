@@ -1,11 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { FiHeart } from "react-icons/fi";
+import { FiHeart, FiEye, FiShoppingBag } from "react-icons/fi";
 import { toast } from "sonner";
 import Price from "../Common/Price";
 import Rating from "../Common/Rating";
 import { toggleWishlist } from "../../redux/slices/wishlistSlice";
+import { addToCart, openCartDrawer } from "../../redux/slices/cartSlice";
 import { discountPercent, imageSrcSet, imageUrl, isOnSale, productPath, swatchStyle } from "../../utils/product";
 
 const ProductCard = ({ product, sizes = "(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw" }) => {
@@ -25,7 +26,7 @@ const ProductCard = ({ product, sizes = "(min-width: 1280px) 22vw, (min-width: 7
   };
 
   return (
-    <article className="group relative">
+    <article className="ws-card group relative">
       <Link to={productPath(product)} className="block rounded-2xl focus-visible:ring-offset-4">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100">
           {primary?.url ? (
@@ -65,8 +66,8 @@ const ProductCard = ({ product, sizes = "(min-width: 1280px) 22vw, (min-width: 7
 
         <div className="mt-3 space-y-1 px-0.5">
           {product.brand && <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{product.brand}</p>}
-          <h3 className="line-clamp-1 text-sm font-medium text-ink">{product.name}</h3>
-          <Price product={product} size="sm" />
+          <h3 className="line-clamp-2 text-[13px] font-semibold uppercase tracking-wide text-ink">{product.name}</h3>
+          <p className="text-xs text-stone-500">{product.colors?.length||1} Color{(product.colors?.length||1)>1?"s":""}</p><Price product={product} size="sm" />
           <div className="flex items-center justify-between pt-0.5">
             {product.numReviews > 0 ? <Rating value={product.rating} count={product.numReviews} size="h-3.5 w-3.5" /> : <span />}
             {product.colors?.length > 0 && (
@@ -81,6 +82,10 @@ const ProductCard = ({ product, sizes = "(min-width: 1280px) 22vw, (min-width: 7
         </div>
       </Link>
 
+      <div className="mt-3 flex gap-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition">
+        <Link to={productPath(product)} className="btn-outline flex-1 px-3 py-2 text-xs"><FiEye/> Quick view</Link>
+        <button disabled={soldOut} onClick={()=>dispatch(addToCart({productId:product._id,quantity:1,size:product.sizes?.[0],color:product.colors?.[0]})).unwrap().then(()=>dispatch(openCartDrawer())).catch(()=>toast.error("Choisissez taille/couleur sur la fiche"))} className="btn-primary flex-1 px-3 py-2 text-xs"><FiShoppingBag/> Add</button>
+      </div>
       <button
         onClick={handleWishlist}
         className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:scale-105 hover:bg-white"

@@ -94,3 +94,41 @@
     display: none;
   }
 }
+
+/* WANTED SPORT black/gold redesign */
+:root{--ws-black:#121212;--ws-gold:#D4AF37;--ws-gray:#E5E5E5}
+body{background:#fff;color:#121212}
+.ws-nav{background:#121212!important;color:#fff;border-bottom:2px solid var(--ws-gold)}
+.ws-nav a,.ws-nav button{color:#fff!important}.ws-nav a:hover{color:var(--ws-gold)!important}
+.ws-logo{color:#fff!important;letter-spacing:.04em}.ws-logo span{color:var(--ws-gold)}
+.ws-hero{position:relative;overflow:hidden;background:#121212;color:#fff;text-align:center;padding:88px 20px}
+.ws-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,18,18,.72),rgba(18,18,18,.72)),url('/logo-wanted-sport.jpg') center/cover;opacity:.9}
+.ws-hero>*{position:relative}.ws-hero h1{font-size:clamp(42px,7vw,76px);font-weight:800;letter-spacing:.08em}.ws-hero p{color:var(--ws-gold);letter-spacing:.25em}
+.ws-shop{display:grid;grid-template-columns:25% 75%;gap:32px;align-items:start}
+.ws-card{border:1px solid var(--ws-gray);background:#fff;padding:12px;transition:.25s}.ws-card:hover{box-shadow:0 14px 35px rgba(0,0,0,.14);transform:translateY(-3px)}
+.ws-card .aspect-\[4\/5\]{aspect-ratio:1/1;border-radius:0}
+.btn-primary{background:#121212!important}.btn-primary:hover{background:var(--ws-gold)!important;color:#121212!important}
+.ws-footer{background:#121212!important;color:#fff}.ws-footer a,.ws-footer p,.ws-footer li{color:#E5E5E5!important}.ws-footer a:hover{color:var(--ws-gold)!important}
+.ws-page{border:1px solid var(--ws-gray);padding:8px 14px}.ws-page.active{background:var(--ws-gold);color:#121212;font-weight:700}
+@media(max-width:900px){.ws-shop{grid-template-columns:1fr}.ws-hero{padding:56px 16px}}
+
+/* Reference IMG_4640: white minimal catalogue (WANTED SPORT branding) */
+body{background:#f3f3f3}
+.ws-nav{background:#fff!important;color:#111;border:0;border-bottom:1px solid #e5e5e5}
+.ws-nav a,.ws-nav button{color:#111!important}.ws-nav a:hover{color:#c8102e!important}
+.ws-logo{font-size:19px!important;letter-spacing:-.02em}.ws-logo span{color:#c8102e}
+.container-page{max-width:1180px;background:#fff}
+.ws-breadcrumb{font-size:10px;letter-spacing:.12em;color:#777}
+.ws-shop-title{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;text-transform:uppercase}
+.ws-shop{grid-template-columns:210px 1fr;gap:42px}
+.ws-card{border:0;padding:0;background:#fff}.ws-card:hover{box-shadow:none;transform:none}
+.ws-card .aspect-\[4\/5\]{background:#f6f6f6;border-radius:0}
+.ws-card img{object-fit:contain!important;padding:12px}
+.ws-card .badge{background:transparent!important;color:#c8102e!important;padding:0;font-size:9px;letter-spacing:.08em}
+.ws-card>button{box-shadow:none!important;background:transparent!important;top:6px;right:6px}
+.ws-page{border:0;background:#fff}.ws-page.active{background:#111;color:#fff;border-radius:999px}
+.ws-show-more{border:1px solid #111;border-radius:999px;padding:9px 28px;font-size:11px;font-weight:700;letter-spacing:.08em;background:#fff}
+.ws-show-more:hover{background:#111;color:#fff}
+details summary{text-transform:uppercase;font-size:11px!important;letter-spacing:.06em}
+@media(max-width:900px){.ws-shop{grid-template-columns:1fr;gap:18px}.container-page{padding-left:16px;padding-right:16px}}
+@media(max-width:560px){.ws-logo{font-size:15px!important}}

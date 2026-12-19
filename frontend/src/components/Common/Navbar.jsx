@@ -8,12 +8,11 @@ import CartDrawer from "../Layout/CartDrawer";
 import { openCartDrawer } from "../../redux/slices/cartSlice";
 
 const NAV_LINKS = [
-  { label: "New In", to: "/collections/new-arrivals" },
-  { label: "Men", to: "/collections/all?gender=Men" },
-  { label: "Women", to: "/collections/all?gender=Women" },
-  { label: "Tops", to: "/collections/all?category=Tonyat" },
-  { label: "Bottoms", to: "/collections/all?category=Godasat" },
-  { label: "Sale", to: "/collections/sale", accent: true },
+  { label: "HOME", to: "/" },
+  { label: "SHOP", to: "/collections/all" },
+  { label: "CATEGORIES", to: "/collections/all?category=Tonyat" },
+  { label: "NEW ARRIVALS", to: "/collections/new-arrivals" },
+  { label: "CONTACT", to: "/contact" },
 ];
 
 const Navbar = () => {
@@ -36,14 +35,14 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+      <nav className="ws-nav sticky top-0 z-40">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-2 lg:w-48">
             <button onClick={() => setNavDrawerOpen(true)} className={`${iconButton} lg:hidden`} aria-label="Open menu">
               <HiBars3BottomLeft className="h-6 w-6" />
             </button>
-            <Link to="/" className="font-display text-2xl font-semibold tracking-tight text-ink">
-              WANTED SPORT
+            <Link to="/" className="ws-logo font-display text-2xl font-bold">
+              WANTED <span>SPORT</span>
             </Link>
           </div>
 
@@ -73,7 +72,7 @@ const Navbar = () => {
             <Link to="/wishlist" className={`${iconButton} hidden sm:flex`} aria-label="Wishlist">
               <HiOutlineHeart className="h-5 w-5" />
               {wishlistCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-[10px] text-black font-semibold text-white">
                   {wishlistCount}
                 </span>
               )}
@@ -84,7 +83,7 @@ const Navbar = () => {
             <button onClick={() => dispatch(openCartDrawer())} className={iconButton} aria-label={`Open cart, ${cartItemCount} items`}>
               <HiOutlineShoppingBag className="h-5 w-5" />
               {cartItemCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-[10px] text-black font-semibold text-white">
                   {cartItemCount}
                 </span>
               )}
