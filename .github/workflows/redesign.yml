@@ -1,0 +1,25 @@
+name: redesign
+on:
+  push:
+    paths: ['redesign-tmp/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  redesign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p /tmp/r && unzip -q -o redesign-tmp/wanted-sport-redesign.zip -d /tmp/r
+          find /tmp/r -type f | sort
+          SRC=$(find /tmp/r -type d -name frontend | head -1)
+          if [ -z "$SRC" ]; then SRC=/tmp/r; else SRC=$(dirname "$SRC"); fi
+          cp -a "$SRC/frontend/src/." frontend/src/
+          rm -rf redesign-tmp
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "feat(frontend): apply shop redesign"
+          git push
