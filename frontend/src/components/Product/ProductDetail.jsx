@@ -162,8 +162,8 @@ const ProductDetail = () => {
   const categoryPath = `/collections/all?${new URLSearchParams({ ...(current.gender && { gender: current.gender }), category: current.category })}`;
 
   return (
-    <div className="container-page py-6 md:py-10">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ink-muted" aria-label="Breadcrumb">
+    <div className="container-page ws-detail py-6 md:py-10">
+      <nav className="ws-detail-breadcrumb mb-6 flex flex-wrap items-center gap-2 text-xs text-ink-muted" aria-label="Breadcrumb">
         <Link to="/" className="hover:text-ink">Home</Link>
         <span>/</span>
         <Link to={genderPath} className="hover:text-ink">{current.gender || "Shop"}</Link>
@@ -173,7 +173,7 @@ const ProductDetail = () => {
         <span className="text-ink">{current.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
         {/* Gallery */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scrollbar-hide md:hidden">
@@ -182,39 +182,40 @@ const ProductDetail = () => {
                 key={index}
                 src={imageUrl(image.url, 800)}
                 alt={image.altText || current.name}
-                className="aspect-[4/5] w-[85%] flex-shrink-0 snap-center rounded-2xl object-cover"
+                className="aspect-[4/3] w-[92%] flex-shrink-0 snap-center rounded-2xl bg-[#f3efe8] object-contain p-4"
               />
             ))}
           </div>
-          <div className="hidden gap-4 md:grid md:grid-cols-[72px_1fr]">
-            <div className="flex flex-col gap-3">
-              {images.map((image, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveImage(index)}
-                  className={`overflow-hidden rounded-xl border-2 transition ${activeImage === index ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`}
-                  aria-label={`Show image ${index + 1}`}
-                >
-                  <img src={imageUrl(image.url, 160)} alt="" className="aspect-[4/5] w-full object-cover" />
-                </button>
-              ))}
-            </div>
-            <div className="relative overflow-hidden rounded-3xl bg-stone-100">
+          <div className="hidden md:block">
+            <div className="ws-detail-main relative overflow-hidden rounded-2xl bg-[#f3efe8]">
               <img
                 src={imageUrl(images[activeImage]?.url, 1000)}
                 srcSet={imageSrcSet(images[activeImage]?.url, [700, 1000, 1400])}
                 sizes="(min-width: 1024px) 50vw, 90vw"
                 alt={images[activeImage]?.altText || current.name}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-[4/3] w-full object-contain p-6"
               />
             </div>
+            <div className="mt-3 grid grid-cols-5 gap-3">
+              {images.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveImage(index)}
+                  className={`overflow-hidden rounded-lg border bg-[#f3efe8] transition ${activeImage === index ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`}
+                  aria-label={`Show image ${index + 1}`}
+                >
+                  <img src={imageUrl(image.url, 160)} alt="" className="aspect-square w-full object-contain p-1" />
+                </button>
+              ))}
+            </div>
+
           </div>
         </div>
 
         {/* Product info */}
         <div>
-          {current.brand && <p className="eyebrow">{current.brand}</p>}
-          <h1 className="heading-display mt-2 text-3xl md:text-4xl">{current.name}</h1>
+          {current.brand && <p className="ws-detail-brand">{current.brand}</p>}
+          <h1 className="ws-detail-title mt-2">{current.name}</h1>
 
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <Price product={current} size="lg" showBadge />
@@ -241,8 +242,8 @@ const ProductDetail = () => {
                   title={color}
                   aria-label={color}
                   aria-pressed={selectedColor === color}
-                  className={`relative h-9 w-9 rounded-full ring-1 ring-inset ring-black/10 transition ${
-                    selectedColor === color ? "ring-2 ring-ink ring-offset-2" : "hover:scale-105"
+                  className={`relative h-11 w-11 rounded-md ring-1 ring-inset ring-black/10 transition ${
+                    selectedColor === color ? "ring-2 ring-ink ring-offset-1" : "hover:scale-105"
                   }`}
                   style={swatchStyle(color)}
                 >
@@ -265,7 +266,7 @@ const ProductDetail = () => {
                 Size guide
               </button>
             </div>
-            <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6">
+            <div className="mt-3 grid grid-cols-5 gap-2">
               {current.sizes?.map((size) => (
                 <button
                   key={size}
@@ -275,7 +276,7 @@ const ProductDetail = () => {
                   }}
                   disabled={soldOut}
                   aria-pressed={selectedSize === size}
-                  className={`rounded-xl border py-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  className={`rounded-md border py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${
                     selectedSize === size
                       ? "border-ink bg-ink text-white"
                       : sizeError
@@ -305,7 +306,7 @@ const ProductDetail = () => {
 
           {/* Quantity + actions */}
           <div className="mt-4 flex flex-wrap gap-3">
-            <div className="flex items-center rounded-full border border-stone-300">
+            <div className="hidden items-center rounded-lg border border-stone-300">
               <button onClick={() => setQuantity((q) => Math.max(q - 1, 1))} disabled={quantity <= 1 || soldOut} className="p-3.5 disabled:opacity-30" aria-label="Decrease quantity">
                 <FiMinus className="h-4 w-4" />
               </button>
@@ -314,31 +315,32 @@ const ProductDetail = () => {
                 <FiPlus className="h-4 w-4" />
               </button>
             </div>
-            <button onClick={handleAddToCart} disabled={adding || soldOut} className="btn-primary min-w-[200px] flex-1 py-3.5">
-              {soldOut ? "Sold out" : adding ? "Adding..." : "Add to bag"}
+            <button onClick={handleAddToCart} disabled={adding || soldOut} className="ws-add-cart min-w-[200px] flex-1">
+              {soldOut ? "Sold out" : adding ? "Adding..." : "Add to cart"}
             </button>
             <button
               onClick={() => {
                 dispatch(toggleWishlist(current));
                 toast.success(wishlisted ? "Removed from wishlist" : "Saved to wishlist");
               }}
-              className="btn-outline px-4"
+              className="ws-heart-btn"
               aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
               aria-pressed={wishlisted}
             >
               <FiHeart className={`h-5 w-5 ${wishlisted ? "fill-sale text-sale" : ""}`} />
             </button>
-            <button onClick={handleShare} className="btn-outline px-4" aria-label="Share product">
+            <button onClick={handleShare} className="hidden" aria-label="Share product">
               <FiShare2 className="h-5 w-5" />
             </button>
           </div>
 
-          <button onClick={askIris} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-stone-300 py-3 text-sm font-medium text-ink-soft transition hover:border-ink hover:text-ink">
+          <button onClick={askIris} className="mt-4 hidden w-full items-center justify-center gap-2 rounded-lg border border-dashed border-stone-300 py-3 text-sm font-medium text-ink-soft transition hover:border-ink hover:text-ink">
             <HiSparkles className="h-4 w-4" /> Ask Iris about fit and styling
           </button>
 
           {/* Delivery promises */}
-          <div className="mt-8 grid gap-4 rounded-2xl bg-cream p-5 sm:grid-cols-3">
+          <p className="ws-delivery-note"><FiTruck /> Livraison disponible — paiement à la livraison</p>
+          <div className="mt-8 hidden gap-4 rounded-2xl bg-cream p-5 sm:grid-cols-3">
             <div className="flex gap-3">
               <FiTruck className="mt-0.5 h-5 w-5 flex-shrink-0" />
               <div>
