@@ -36,7 +36,7 @@ function catOf(v){const c=norm(v);if(c.includes('tony'))return'Tonyat';if(c.incl
   if(!file){console.log('no image',name);skip++;continue;}
   const up=await cloudinary.uploader.upload(file,{folder:'wanted-sport/products',public_id:slug(sku+'-'+name),overwrite:true,resource_type:'image'});
   const colors=it.colors||it.color||it.couleur||it.couleurs||[];
-  const doc={name,description:String(it.description||it.desc||(name+' — '+category+' WANTED SPORT, disponible à Laâyoune. Livraison rapide partout au Maroc, paiement à la livraison.')),price:prices[category],discountPrice:0,countInStock:10,sku,category,brand:'WANTED SPORT',sizes:Array.isArray(it.sizes)&&it.sizes.length?it.sizes.map(String):sizes[category],colors:Array.isArray(colors)?colors.map(String):[String(colors)],collections:[category],images:[{url:up.secure_url,altText:name}],isFeatured:idx<8,isPublished:true,rating:0,numReviews:0,user:admin._id};
+  const doc={name,description:String(it.description||it.desc||(name+' — '+category+' WANTED SPORT, disponible à Laâyoune. Livraison rapide partout au Maroc, paiement à la livraison.')),price:prices[category],discountPrice:0,countInStock:10,sku,category,brand:'WANTED SPORT',sizes:Array.isArray(it.sizes)&&it.sizes.length?it.sizes.map(String):sizes[category],colors:Array.isArray(colors)?colors.map(String):[String(colors)],collections:category,images:[{url:up.secure_url,altText:name}],isFeatured:idx<8,isPublished:true,rating:0,numReviews:0,user:admin._id};
   await Product.findOneAndUpdate({sku},doc,{upsert:true,new:true});
   ok++;byCat[category]=(byCat[category]||0)+1;console.log(ok,category,name,sku);
  }
