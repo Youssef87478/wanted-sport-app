@@ -1,0 +1,33 @@
+name: import-products
+on:
+  push:
+    paths: ['import-tmp/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Import 84 products
+        env:
+          IMPORT_ENV: ${{ secrets.IMPORT_ENV }}
+          IMPORT_DIR: /tmp/products
+        run: |
+          set -e
+          mkdir -p /tmp/products
+          unzip -q -o import-tmp/wanted-sport-products.zip -d /tmp/products || true
+          cp -f import-tmp/catalogue.json /tmp/products/catalogue.json || true
+          cd backend && npm install --omit=dev --no-audit --no-fund && node scripts/import-products.js
+      - name: Cleanup import files
+        run: |
+          rm -rf import-tmp
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "chore: remove product import files" || echo nothing
+          git push || true
