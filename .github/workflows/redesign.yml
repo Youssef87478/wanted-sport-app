@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -e
-          mkdir -p /tmp/r && unzip -q -o redesign-tmp/wanted-sport-reference-design.zip -d /tmp/r
+          mkdir -p /tmp/r && unzip -q -o redesign-tmp/*.zip -d /tmp/r
           find /tmp/r -type f | sort
           SRC=$(find /tmp/r -type d -name frontend | head -1)
           if [ -z "$SRC" ]; then SRC=/tmp/r; else SRC=$(dirname "$SRC"); fi
