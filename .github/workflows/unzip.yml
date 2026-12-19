@@ -17,13 +17,14 @@ jobs:
           SRC=/tmp/x
           count=$(find /tmp/x -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$count" = "1" ]; then only=$(find /tmp/x -mindepth 1 -maxdepth 1); if [ -d "$only" ]; then SRC="$only"; fi; fi
+          rm -rf "$SRC/.github"
           find "$SRC" -type d -name node_modules -prune -exec rm -rf {} + || true
           find "$SRC" -type d -name .git -prune -exec rm -rf {} + || true
           find "$SRC" -type f -name '.env' -delete
           find "$SRC" -type f -name '.env.local' -delete
           find "$SRC" -type f -name '.env.production' -delete
           cp -a "$SRC"/. .
-          rm -f wanted-sport-app.zip .github/workflows/unzip.yml
+          rm -f wanted-sport-app.zip
           ls -la
           git config user.name github-actions
           git config user.email github-actions@github.com
